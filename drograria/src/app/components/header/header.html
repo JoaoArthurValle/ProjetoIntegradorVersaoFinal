@@ -1,0 +1,49 @@
+<header class="header">
+  <div class="top-bar">
+    <div class="logo">
+      <a routerLink="../produtos"><img src="assets/logo.png" alt="Drogaria XPTO"></a>
+    </div>
+
+    <div class="search-bar">
+      <input
+        type="text"
+        placeholder="Pesquisar produtos"
+        [(ngModel)]="termoBusca"
+      >
+      <button class="search-btn" (click)="buscar()">
+       <img src="assets/icons/icon-search.png" alt="Pesquisar">
+      </button>
+    </div>
+
+    <div class="icons">
+      <button><img src="assets/icons/icon-favorite.png" alt="Favoritos"></button>
+
+      <button routerLink="/carrinho" class="cart-icon">
+        <img src="assets/icons/icon-cart.png" alt="Carrinho">
+        <span class="badge" *ngIf="carrinhoQtd > 0">{{ carrinhoQtd }}</span>
+      </button>
+
+      
+      <div class="conta-container">
+        <button class="btn-conta" (click)="alternarMenu()">
+          <img src="assets/icons/icon-person.png" alt="Conta">
+        </button>
+
+        <div class="menu-conta" *ngIf="menuAberto">
+          <a (click)="irPara('/meus-pedidos')">🧾 Meus Pedidos</a>
+          <a (click)="irPara('/minhas-informacoes')">👤 Minhas Informações</a>
+          <a (click)="sair()">🚪 Sair</a>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <nav class="menu">
+    <a routerLink="../produtos">Medicamentos</a>
+    <a routerLink="../produtos">Cosméticos</a>
+    <a routerLink="../produtos">Alimentos</a>
+    <a routerLink="../produtos">Suplementos</a>
+    <a routerLink="../produtos">Higiene Pessoal</a>
+    <a routerLink="../produtos">Contato</a>
+  </nav>
+</header>

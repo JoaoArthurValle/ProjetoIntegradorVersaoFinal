@@ -1,0 +1,32 @@
+<div class="login-container">
+  <div class="login-card">
+    <h2>{{ modo === 'login' ? 'Entrar' : 'Cadastrar' }}</h2>
+
+    <form (ngSubmit)="enviar()">
+      <div *ngIf="modo === 'cadastro'" class="campo">
+        <label>Nome</label>
+        <input type="text" [(ngModel)]="usuario.nome" name="nome" required />
+      </div>
+
+      <div class="campo">
+        <label>Email</label>
+        <input type="email" [(ngModel)]="usuario.email" name="email" required />
+      </div>
+
+      <div class="campo">
+        <label>Senha</label>
+        <input type="password" [(ngModel)]="usuario.senha" name="senha" required />
+      </div>
+
+      <div class="erro" *ngIf="erro">{{ erro }}</div>
+
+      <button type="submit" [disabled]="loading">
+        {{ loading ? 'Carregando...' : (modo === 'login' ? 'Entrar' : 'Cadastrar') }}
+      </button>
+    </form>
+
+    <p class="trocar" (click)="alternarModo()">
+      {{ modo === 'login' ? 'Criar conta' : 'Já tenho conta' }}
+    </p>
+  </div>
+</div>

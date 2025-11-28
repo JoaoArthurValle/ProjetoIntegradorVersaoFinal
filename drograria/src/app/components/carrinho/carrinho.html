@@ -1,0 +1,38 @@
+
+<div class="carrinho-container" *ngIf="(carrinho$ | async) as produtos">
+  <div class="itens">
+    <div class="item" *ngFor="let p of produtos">
+      <img [src]="p.imagem" class="thumb" alt="{{ p.nome }}" />
+      <div class="info">
+        <h4>{{ p.nome }}</h4>
+        <div class="qtd">
+          <button (click)="diminuir(p.id)">-</button>
+          <span>{{ p.quantidade }}</span>
+          <button (click)="aumentar(p.id)">+</button>
+          <a (click)="remover(p.id)" class="remover">Remover</a>
+        </div>
+        <p class="preco">R$ {{ p.preco * p.quantidade | number:'1.2-2' }}</p>
+      </div>
+    </div>
+  </div>
+
+<div class="resumo">
+  <h3>Resumo</h3>
+  <p><b>Valor dos produtos:</b> R$ {{ getTotal() | number:'1.2-2' }}</p>
+
+  <div class="total-prazo">
+    <b>Total a prazo:</b> R$ {{ getTotal() | number:'1.2-2' }}
+    <small>(em até 10x de R$ {{ (getTotal()/10) | number:'1.2-2' }} sem juros)</small>
+  </div>
+
+  <div class="pix">
+    <b>Valor à vista no PIX:</b>
+    <span class="verde">R$ {{ getTotal() * 0.89 | number:'1.2-2' }}</span>
+    <p class="economia">(Economize: R$ {{ (getTotal() * 0.11) | number:'1.2-2' }})</p>
+  </div>
+
+  <button class="continuar">Continuar</button>
+  <button class="voltar" (click)="voltar()">Voltar</button>
+</div>
+
+</div>

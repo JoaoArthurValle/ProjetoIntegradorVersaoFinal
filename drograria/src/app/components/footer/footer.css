@@ -1,0 +1,84 @@
+.footer {
+  background-color: #f7f9fc;
+  font-family: "Arial", sans-serif;
+  color: #1f2d3d;
+  padding: 40px 60px 20px 60px;
+  font-size: 14px;
+}
+
+
+.topo {
+  display: flex;
+  justify-content: space-between;
+  align-items: flex-start;
+  border-bottom: 1px solid #d9e0e7;
+  padding-bottom: 25px;
+  margin-bottom: 30px;
+}
+
+.pagamentos h3,
+.site-seguro h3 {
+  font-size: 16px;
+  font-weight: 700;
+  color: #1f2d3d;
+  margin-bottom: 12px;
+}
+
+
+.site-seguro {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.pagamentos img,
+.site-seguro img {
+  height: 40px;
+  object-fit: contain;
+}
+
+
+.conteudo {
+  display: flex;
+  justify-content: space-between;
+  border-bottom: 1px solid #d9e0e7;
+  margin-bottom: 25px;
+}
+
+.coluna {
+  flex: 1;
+  padding: 0 20px;
+  border-right: 1px solid #d9e0e7;
+}
+
+.coluna:last-child {
+  border-right: none;
+}
+
+.coluna h4 {
+  font-size: 15px;
+  font-weight: 700;
+  margin-bottom: 12px;
+}
+
+.coluna a {
+  display: block;
+  color: #1f2d3d;
+  text-decoration: none;
+  margin-bottom: 6px;
+  font-size: 14px;
+}
+
+.coluna a:hover {
+  text-decoration: underline;
+  color: #0071c2;
+}
+
+
+.rodape-final {
+  font-size: 11.5px;
+  color: #555;
+  text-align: center;
+  line-height: 1.6;
+  margin-top: 15px;
+}
